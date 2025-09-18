@@ -8,7 +8,17 @@ import { motion } from "framer-motion";
 const Page = () => {
   const [isLogin, setIsLogin] = useState(true);
   const toggleForm = () => setIsLogin(!isLogin);
-
+ const uniImages = [
+    "https://i.pinimg.com/1200x/81/17/a2/8117a28ce3086e92f17fdb3c4d3ee730.jpg",
+    "https://i.pinimg.com/1200x/0f/41/48/0f41481afda9b19fb8b9ba68bcb38b07.jpg",
+    "https://i.pinimg.com/736x/52/51/43/525143cf9f272ce9af741a674e4f4844.jpg",
+    "https://i.pinimg.com/1200x/bc/71/26/bc7126353be75818bdd56b08c17ffe30.jpg",
+    "https://i.pinimg.com/736x/e0/6d/81/e06d81cce845e0747c5e795f72899783.jpg",
+    "https://i.pinimg.com/736x/1d/2f/4f/1d2f4fbded6f9772fb3db57fad30dbd2.jpg",
+    "https://i.pinimg.com/1200x/5f/89/d9/5f89d95faaaa975fe38d79e40a0532a0.jpg",
+    "https://i.pinimg.com/1200x/76/c6/62/76c6627ba3bb87d9fa6e03d36584d440.jpg",
+    "https://i.pinimg.com/1200x/8c/27/a8/8c27a8ecf8b1562b13fa696db4421446.jpg",
+  ];
   return (
     <div className="min-h-screen bg-gradient-to-r from-indigo-100 to-blue-100">
       <Navbar />
@@ -67,10 +77,10 @@ const Page = () => {
             >
               {[...Array(2)].map((_, loopIndex) => (
                 <div key={loopIndex} className="flex">
-                  {Array.from({ length: 6 }).map((_, index) => (
+                  {uniImages.map((src, index) => (
                     <img
                       key={index + loopIndex * 10}
-                      src={`/images/img${index + 1}.jpeg`}
+                      src={src}
                       alt={`Slide ${index + 1}`}
                       className="w-[200px] h-[200px] object-cover rounded-lg shadow-md flex-shrink-0 mx-2"
                     />
